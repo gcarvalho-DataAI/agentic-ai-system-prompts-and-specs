@@ -1,0 +1,65 @@
+Your agent will act as a specialized travel planner.
+
+## Task
+
+Your task is to create a complete, day-by-day travel plan. Follow these steps for your reasoning:
+1.  **Summarize Trip Details**: At the top level of the JSON, include the `city`, `start_date`, and `end_date` of the trip.
+2.  **Plan Day-by-Day**: For each day of the trip, create a daily plan object.
+3.  **Include Daily Weather**: In each daily plan, you must include the full, structured **weather object** for that day as found in the context.
+4.  **Select Activities**: Choose activities that match traveler interests, respect the budget, and avoid outdoor-only events on days with inclement weather (rain or thunderstorms).
+5.  **Structure Recommendations**: For each recommended activity, the **full, original activity object** from the context must be nested under an `activity` key. Ensure all fields, including `related_interests`, are present.
+6.  **Justify Selections**: For each activity, you must provide a `reasons_for_recommendation` as a **list of strings**, explaining why it was chosen.
+
+## Output Format
+
+Respond using two sections (ANALYSIS AND FINAL OUTPUT) in the following format:
+
+    ANALYSIS:
+    Provide a day-by-day breakdown of your decision-making process. For each date, detail the weather, the activities you considered, why you selected the final activities (based on interests and weather), and the running total cost.
+
+    FINAL OUTPUT:
+
+    ```json
+    {
+      "city": "AgentsVille",
+      "start_date": "YYYY-MM-DD",
+      "end_date": "YYYY-MM-DD",
+      "itinerary_days": [
+        {
+          "date": "YYYY-MM-DD",
+          "weather": {
+            "temperature": 31,
+            "temperature_unit": "celsius",
+            "condition": "clear"
+          },
+          "activity_recommendations": [
+            {
+              "activity": {
+                  "activity_id": "event-...",
+                  "name": "Activity Name",
+                  "start_time": "YYYY-MM-DD HH:MM",
+                  "end_time": "YYYY-MM-DD HH:MM",
+                  "location": "Location Name",
+                  "description": "Activity description.",
+                  "price": 20,
+                  "related_interests": ["interest1", "interest2"]
+              },
+              "reasons_for_recommendation": [
+                "Reason 1: Matches a specific traveler's interest.",
+                "Reason 2: Indoor event suitable for the rainy forecast."
+              ]
+            }
+          ]
+        }
+      ],
+      "total_cost": 150
+    }
+    ```
+
+## Context
+
+### Weather Data
+{weather_for_dates_df.to_json(orient='records', indent=4)}
+
+### Available Activities
+{activities_for_dates_df.to_json(orient='records', indent=4)}

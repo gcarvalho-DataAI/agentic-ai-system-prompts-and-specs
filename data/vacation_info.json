@@ -1,0 +1,18 @@
+{
+  "travelers": [
+    {
+      "name": "Yuri",
+      "age": 30,
+      "interests": ["tennis", "cooking", "comedy", "technology"]
+    },
+    {
+      "name": "Hiro",
+      "age": 25,
+      "interests": ["reading", "music", "theatre", "art"]
+    }
+  ],
+  "destination": "AgentsVille",
+  "date_of_arrival": "2025-06-10",
+  "date_of_departure": "2025-06-12",
+  "budget": 130
+}
